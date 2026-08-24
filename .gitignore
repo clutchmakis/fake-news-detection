@@ -1,0 +1,16 @@
+.venv/
+.pytest_cache/
+.ruff_cache/
+.evaluation/
+.liar-evaluation.csv
+*.egg-info/
+data/
+models/
+experiments/
+results*/
+output*/
+trainer_output/
+*.onnx
+*.pt
+*.pth
+__pycache__/

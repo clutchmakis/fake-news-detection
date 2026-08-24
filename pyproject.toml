@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fake-news-detection"
+version = "0.1.0"
+description = "Experiments for fake-news detection with XLM-RoBERTa and Llama"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = "MIT"
+authors = [{ name = "Ioannis Kalamakis" }]
+dependencies = [
+  "accelerate>=1.2,<2",
+  "datasets>=3.2,<5",
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  "peft>=0.14,<1",
+  "scikit-learn>=1.5,<2",
+  "tensorboard>=2.18,<3",
+  "torch>=2.5,<3",
+  "tqdm>=4.66,<5",
+  "transformers>=4.49,<5",
+]
+
+[project.optional-dependencies]
+llama = [
+  "bitsandbytes>=0.45,<1",
+  "huggingface-hub>=0.28,<2",
+  "trl>=0.15,<1",
+  "unsloth==2025.2.15",
+]
+dev = ["pytest>=8,<9", "ruff>=0.9,<1"]
+
+[project.scripts]
+fake-news-detection = "fake_news_detection.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
